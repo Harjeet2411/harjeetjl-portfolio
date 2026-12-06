@@ -1,0 +1,12 @@
+{
+  "note": "Projects added to the skills mind map on the holo-table. A weekly task appends each newly published project. skills must match the skill-book names.",
+  "projects": [
+    { "id": "waflens", "name": "waflens", "added": "2026-11-09", "url": "https://github.com/Harjeet2411/waflens", "text": "Summarises ModSecurity/Coraza WAF audit logs and flags likely false positives.", "skills": ["Python", "AWS", "Shell"] },
+    { "id": "dockerfile-doctor", "name": "dockerfile-doctor", "added": "2026-11-09", "url": "https://github.com/Harjeet2411/dockerfile-doctor", "text": "Dockerfile security and image-size linter with fix suggestions and SARIF output.", "skills": ["Docker", "Python", "GitHub Actions"] },
+    { "id": "k8s-cost-peek", "name": "k8s-cost-peek", "added": "2026-11-09", "url": "https://github.com/Harjeet2411/k8s-cost-peek", "text": "Prices Kubernetes CPU and memory requests per namespace or team from kubectl output, with a CI budget check.", "skills": ["Kubernetes", "Python", "AWS"] },
+    { "id": "gha-pinner", "name": "gha-pinner", "added": "2026-11-09", "url": "https://github.com/Harjeet2411/gha-pinner", "text": "Pins GitHub Actions to commit SHAs and fails CI when one is left on a movable tag.", "skills": ["GitHub Actions", "Python", "Shell"] },
+    { "id": "tf-drift-report", "name": "tf-drift-report", "added": "2026-11-20", "url": "https://github.com/Harjeet2411/tf-drift-report", "text": "Turns terraform show -json plan output into a short drift report, destroys and replaces first, sensitive values never printed.", "skills": ["Terraform", "Python", "AWS"] },
+    { "id": "cert-watch", "name": "cert-watch", "added": "2026-11-26", "url": "https://github.com/Harjeet2411/cert-watch", "text": "Checks TLS certificate expiry, weak ciphers and old TLS versions for a list of hosts, and fails CI before a certificate lapses.", "skills": ["Python", "Linux", "GitHub Actions"] },
+    { "id": "log2metrics", "name": "log2metrics", "added": "2026-12-03", "url": "https://github.com/Harjeet2411/log2metrics", "text": "Prometheus exporter that turns regex matches in log files into counters, with a cap on label cardinality.", "skills": ["Grafana", "Python", "Linux"] }
+  ]
+}

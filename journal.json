@@ -1,0 +1,706 @@
+{
+ "source": "Daily activity from Harjeet's GitHub, newest first",
+ "days": [
+  {
+   "date": "2026-12-06",
+   "items": [
+    {
+     "p": "NextWork lab · vpc build",
+     "t": "Add Terraform for the NextWork VPC, public subnet and internet gateway"
+    },
+    {
+     "p": "NextWork lab · vpc private subnet",
+     "t": "Add Terraform for the public and private subnets with route tables and NACLs"
+    },
+    {
+     "p": "NextWork lab · vpc launch resources",
+     "t": "Add Terraform for the VPC with a public and a private EC2 server"
+    },
+    {
+     "p": "NextWork lab · vpc private subnet",
+     "t": "Add a unittest that checks the subnet CIDRs fit the VPC and do not overlap"
+    },
+    {
+     "p": "NextWork lab · vpc build",
+     "t": "Add a unittest that checks the subnet CIDR fits the VPC"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "items": [
+    {
+     "p": "log2metrics",
+     "t": "Build the log2metrics exporter (weekly project, unpublished)"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "Show a warning in the window when servers.ini has skipped lines"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "Move the netstat output parser into its own class so it can be tested"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Test the netstat parser"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Give EaseMySSH.exe an application icon"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "items": [
+    {
+     "p": "GitHub profile",
+     "t": "Published cert-watch and added it to the profile"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Native EaseMySSH.exe (C# WinForms) with servers.ini, tests and a Windows build workflow"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "items": [
+    {
+     "p": "GitHub profile",
+     "t": "Profile: started the week of 23 Nov (cert-watch built, unpublished)"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-20",
+   "items": [
+    {
+     "p": "GitHub profile",
+     "t": "Published tf-drift-report and added it to the profile"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-19",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "Graph visualizer: number exploration steps from the latest list"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Interactive graph page: number exploration log entries from the latest list"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "Algorithm execution: reset on the reset callback and target node"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "GraphCanvas: redraw when the canvas size changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-17",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "Interactive canvas: legend drawn from a plain function outside the component"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Interactive canvas: redraw when the edges change by memoizing drawGraph"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Show an error instead of failing silently when Edit servers, Reload or Logs cannot run"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Remove the unused zod, react-query and hookform resolvers dependencies"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "CI: pin actions/checkout to a commit SHA and add least-privilege permissions"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "Remove unused graph builder, parser and toggle components"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Remove unused panels, control panel and page-history hook"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Share one tooltip across server rows instead of one per row on every Reload"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Learning roadmap: static lists hoisted, unlock effect dependencies fixed"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Dispose the bitmap, brushes, pen and font used to draw the tray icons"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "CI: run eslint, and add typecheck and lint scripts"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Window subtitle: say 1 server instead of 1 servers"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "items": [
+    {
+     "p": "WAF platform",
+     "t": "Endpoints list: reject an unknown waf_status instead of returning an empty list"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Tests: cover log cleaning, stage detection, fingerprints and trimming in errors.py"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Tests: cover incident, rebuild and prune bookkeeping in the store"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "items": [
+    {
+     "p": "WAF platform",
+     "t": "Tests: refresh ignores a stale syncing status and frees the lock when start fails"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Tests: sync watcher times out a stuck execution and releases the lock"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Tests: cover the command line show, extract and start-up error exits"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Changelog: note the start-up settings checks and the Teams title fix"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Graph editor: redraw the canvas when it is enabled or disabled"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Shorten a long server name in the tunnel-stopped tray notification"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "items": [
+    {
+     "p": "Build Forge",
+     "t": "Tests: cover the check command report lines and exit code"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Tests: cover the runner client success and failure messages"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Hoist pure sorting helpers out of useSortingAlgorithm"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Sorting reset effect depends on the reset callback"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Skip a background server whose log file name matches an earlier one"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Changelog: record the API input validation changes"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Entities: list every accepted type in the OpenAPI description"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "items": [
+    {
+     "p": "Build Forge",
+     "t": "Tests: export duration and time formats, and the CSV formula guard"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Teams card: stop titling a test_failure incident 'Test failure failure'"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Memoize getNodeColor in InteractiveCanvas"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Extract step-count dep in graph visualizer pages"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Validated limit on campaigns list"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Validated limit on approvals list"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "Ignore a background Port that an earlier server already uses"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Log failures to stop a tunnel instead of swallowing them"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Account update: do not audit a PATCH that changes nothing"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Accounts: drop repeated regions when registering or updating"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Sorting visualizers: list generateRandomArray as an effect dependency"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-09",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "graphStore: undo and redo return new history arrays"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "graphStore: record undo history in the returned update, not by mutating state"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Changes list: filter by ?status=executed or rolled_back"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Changes list: filter by ?account_id and set ?limit"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent config: reject negative counts and a zero timeout"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent config: BF_RUNNER_URL and TEAMS_WEBHOOK_URL must be http(s) URLs"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-08",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "graphStore: drop the 'as any' casts on state updates"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent config: deck thresholds must be between 0 and 1"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-07",
+   "items": [
+    {
+     "p": "WAF platform",
+     "t": "Allow-list: refuse to deactivate an entry that is already inactive"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Allow-list: return 409 for a value that is already listed"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Exit prompt: say 'them' when more than one background server is running"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "Log a server entry that is skipped for missing Name or Command"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Ignore an invalid background Port instead of failing to load the list"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent config: reject unknown BF_NOTIFY_ON categories and ignore their case"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent config: reject a BF_ALERTS value that is not on or off"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Remove the unused TooltipWrapper component"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "useAlgorithmExecution: type the run state kept between steps"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "items": [
+    {
+     "p": "Build Forge",
+     "t": "Agent config: reject a BF_LISTEN without a valid port"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent config: reject unknown BF_SEND and BF_DECK_MODE values instead of falling back silently"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Remove the unused GraphEditor wrapper"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "CustomGraphEditor: drop the never-read algorithmState"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Audit export: reject a 'from' later than 'to'"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Audit CSV export: neutralise spreadsheet formulas in cell values"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-04",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "Reload: an emptied server list clears the window instead of keeping the old list"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "GraphToolbar: type the tool list with the store Tool union"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "AIGraphParser: type the parsed graph as nodes and edges"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Approvals list: reject an unknown ?status instead of returning an empty list"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Entities and campaigns: reject unknown type, risk_level and status filters"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "items": [
+    {
+     "p": "WAF platform",
+     "t": "Tests: match the expected ValueError message, and lint for bare pytest.raises(ValueError)"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Tests: plain setup fixture for migrations, mark the unused action prefix"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "AlgorithmInfoPanel: type the detailed view algorithm as AlgorithmDefinition"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "BadgeGallery: type the preview badge from the badge definitions"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent: test Settings.from_env parsing, job filters and environment patterns"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent config: name the variable when a number or regex in the environment is invalid"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-02",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "GraphVisualizer: type the saved custom graph instead of any[]"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Index: type the router state from finished visualizers"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Backend lint: allow only FastAPI dependencies in defaults instead of ignoring B008"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Lint: enable flake8-comprehensions and fix its three findings"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Agent extract: close the log file and report a missing one instead of a traceback"
+    },
+    {
+     "p": "Build Forge",
+     "t": "IncidentLog.remove: use unlink(missing_ok=True)"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Skip a repeated server name instead of sharing one row's state"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "GraphBuilderCanvas: type the Konva stage and events, guard a missing pointer"
+    },
+    {
+     "p": "WAF platform",
+     "t": "CI: cancel a run when a newer push to the same ref arrives"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-31",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "AlgorithmCanvas: type the Konva stage and events, guard a missing pointer"
+    },
+    {
+     "p": "WAF platform",
+     "t": "CLAUDE.md: describe what each CI job checks"
+    },
+    {
+     "p": "Build Forge",
+     "t": "CI: shellcheck the build and install scripts"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-30",
+   "items": [
+    {
+     "p": "Algorithm visualiser",
+     "t": "Visualizer pages: drop the 'as any' on tour steps"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Algorithm store: type the heap-size read instead of casting to any"
+    },
+    {
+     "p": "WAF platform",
+     "t": "CI: build the Lambda zips and import every handler from its zip"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Ignore setuptools build/ directories"
+    },
+    {
+     "p": "Build Forge",
+     "t": "build.sh: keep file names with spaces intact"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-29",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "README: document the tray, exit and single-instance behaviour"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Service tests: close the sockets they open"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Runner tests: close the test server's socket"
+    },
+    {
+     "p": "WAF platform",
+     "t": "lambdas: set the pytest-asyncio loop scope"
+    },
+    {
+     "p": "WAF platform",
+     "t": "Fail the Python tests on warnings"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "UI: use type aliases for the props that add nothing"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-28",
+   "items": [
+    {
+     "p": "Build Forge",
+     "t": "Solutions deck: work on Python 3.8 again (dict union broke deck lookups)"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Run the Python tests on 3.8 and 3.13 in CI"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "GraphCanvas: drop the node-value badge that could never draw"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Sorting hook: give the step callback a real type"
+    },
+    {
+     "p": "WAF platform",
+     "t": "CI: build the backend image and import the app inside it"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-27",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "Keep the app log under 1 MB (rotates to .old at start)"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Fix the Reload comment: it reads EaseMySSH.ps1, not the .bat"
+    },
+    {
+     "p": "WAF platform",
+     "t": "SPA: drop unused React imports"
+    },
+    {
+     "p": "WAF platform",
+     "t": "SPA: fail the build on unused locals and parameters"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Type AlgorithmDefinition.icon as LucideIcon instead of any"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Import tailwindcss-animate as an ES module in the Tailwind config"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-26",
+   "items": [
+    {
+     "p": "WAF platform",
+     "t": "Add CI for backend, lambdas and frontend (green on first run)"
+    },
+    {
+     "p": "WAF platform",
+     "t": "CLAUDE.md: mockData.ts is already retired"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Remove unused imports from the service tests"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Run pyflakes in CI"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Drop the unreachable weighted-graph fallback"
+    },
+    {
+     "p": "Algorithm visualiser",
+     "t": "Add CI that type-checks and builds the app"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "items": [
+    {
+     "p": "EaseMySSH",
+     "t": "Turn on the dark title bar and dark tray menu (types were referenced but never defined)"
+    },
+    {
+     "p": "EaseMySSH",
+     "t": "Add CI that parses the script and runs PSScriptAnalyzer"
+    },
+    {
+     "p": "Build Forge",
+     "t": "Build the Jenkins plugin in CI against the current LTS war"
+    }
+   ]
+  }
+ ]
+}

@@ -97,6 +97,8 @@ body:not(.launched) .tile, body:not(.launched) #cam { visibility: hidden; }
 #bg, #bg3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .joy { position: fixed; z-index: 8500; left: calc(22px + env(safe-area-inset-left, 0px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: 112px; height: 112px; border-radius: 50%; border: 1.5px solid rgba(140,170,255,0.55); background: radial-gradient(rgba(77,163,255,0.14), rgba(8,14,36,0.55)); box-shadow: 0 0 18px rgba(90,130,255,0.3); touch-action: none; display: none; }
 .joy.on { display: block; }
+body .win, body .tile { transition: opacity .35s ease; }
+body.boardview .win, body.boardview .tile { opacity: 0 !important; pointer-events: none !important; }
 .joy i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(140,170,255,0.35); border: 1.5px solid #dfe6ff; box-shadow: 0 0 14px rgba(140,170,255,0.6); }
 .joy small { position: absolute; left: 0; right: 0; top: -22px; text-align: center; font: 600 10px Rajdhani, JetBrains Mono, sans-serif; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
 @media (max-height: 420px) { .joy { width: 92px; height: 92px; } .joy i { width: 38px; height: 38px; margin: -19px 0 0 -19px; } }
@@ -1723,9 +1725,12 @@ window.HoloCam = (function () {
 
   /* ---------- v8: what's in the lab now ---------- */
   var PHOTOS = ["p01", "p02", "p03", "p04", "p05", "p06", "p08", "p09", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p19", "p20"].map(function (p) { return "photos/" + p + ".jpg"; });
-  var STICKY = [   // five notes on the board; Harjeet writes the real ones
-    "Note 1: a memory goes here.", "Note 2: a memory goes here.", "Note 3: a memory goes here.", "Note 4: a memory goes here.", "Note 5: a memory goes here."
-  ];
+  // quote notes for the board, written from what is in the photos; five are pinned at random on each visit
+  var QUOTES = ["Salt in the air, nothing on the calendar.", "Same boat, same life jackets, same bad jokes.", "Came for the palace, stayed for the people next to me.",
+    "Blue sky, cold water, zero notifications.", "My first and forever support team.", "Best view in the house? Up on these shoulders.",
+    "Graduated. The real exams started after.", "Suited up. Still the same idiots.", "Grey skies, good company.", "3 a.m. plans are always the best ones.",
+    "Some friends feel like home on any coast.", "Every trip starts with 'just one quick photo'.", "Night outs > nights in."];
+  var STICKY = QUOTES.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 5);
   var STATS = [["44", "AWS accounts"], ["43K", "resources managed"], ["2,200+", "deployments shipped"], ["500+", "multibranch pipelines"]];
   var PROJECTS = [
     { id: "buildforge", name: "Build Forge", priv: true, tag: "Jenkins add-on · Python · MCP · internal at KFin",
@@ -1796,7 +1801,11 @@ window.HoloCam = (function () {
     if (innerWidth < 1000) { w = Math.min(600, innerWidth - 48); return { left: Math.round((innerWidth - w) / 2), top: 70 + menuGap() + n * 14, width: w, height: h }; }
     return { left: Math.round(innerWidth - w - 44 - (innerWidth >= 1180 ? 40 : 0) - n * 24), top: 92 + n * 24, width: w, height: h };
   }
+  // one pane at a time: anything else you use sends the open panes to the tray
+  function minOthers(keep) { Object.keys(HUDS).forEach(function (k) { if (k !== keep && HUDS[k].open) minHud(k); }); }
+  workspace.minAll = function () { minOthers(null); };
   function openHud(id, title, sub, html, wide) {
+    minOthers(id); document.body.classList.remove("boardview");
     var h = HUDS[id];
     if (!h) {
       var el = document.createElement("section"); el.className = "win sec dyn"; el.id = "hud-" + id; el.setAttribute("aria-label", title);
@@ -1869,17 +1878,21 @@ window.HoloCam = (function () {
       '<p class="mut" style="margin-top:12px">Book ' + (i + 1) + " of " + SKB.length + ' · <button type="button" class="back" id="bNext" style="margin:0">next book ›</button></p>');
     $("bNext").addEventListener("click", function () { openBook((i + 1) % SKB.length); });
   }
+  var journal = null;
+  try { fetch("journal.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { journal = j; }).catch(function () { }); } catch (e) { }
   function openBlog() {
     fly("resume");
-    openHud("blog", "logbook", "notebooks", "<h3>Logbook</h3><p class=\"mut\">Daily logs, stories and blogs. New pages land here.</p>" + BLOGS.map(function (b) { return '<div class="blog"><b>' + esc(b.t) + '</b><br><span class="mut">placeholder</span><p>' + esc(b.d) + "</p></div>"; }).join(""));
+    var days = journal && journal.days ? journal.days.slice(0, 30) : [];
+    var fmt = function (d) { var t = new Date(d + "T12:00:00"); return t.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short", year: "numeric" }); };
+    openHud("blog", "daily-journal", "what I did each day", "<h3>Daily journal</h3><p class=\"mut\">Written from my GitHub activity, a new page every day.</p>" +
+      (days.length ? days.map(function (d) { return '<div class="blog"><b>' + esc(fmt(d.date)) + "</b><ul>" + d.items.map(function (it) { return "<li><span class=\"mut\">" + esc(it.p) + "</span> · " + esc(it.t) + "</li>"; }).join("") + "</ul></div>"; }).join("")
+        : '<p class="mut">The journal is still loading. Open it again in a moment.</p>'));
   }
+
   var lbx = document.createElement("div"); lbx.className = "lbx"; lbx.innerHTML = '<img alt="">'; document.body.appendChild(lbx); lbx.addEventListener("click", function () { lbx.classList.remove("on"); });
-  function openBoard() {
-    fly("board");
-    var body = openHud("board", "photo-board", "memories", '<h3>Memories</h3><div class="pol">' + PHOTOS.map(function (p, i) { return '<button type="button" data-i="' + i + '"><img src="' + p + '" alt="Photo ' + (i + 1) + '" loading="lazy"></button>'; }).join("") + "</div><h4>Sticky notes</h4><div class=\"notes\">" +
-      STICKY.map(function (n) { return '<div class="note">' + esc(n) + "</div>"; }).join("") + "</div>", true);
-    body.querySelectorAll(".pol button").forEach(function (b) { b.addEventListener("click", function () { lbx.querySelector("img").src = PHOTOS[+b.dataset.i]; lbx.classList.add("on"); }); });
-  }
+  // the board itself is the view: no pane, and the floating windows step aside until you move on
+  function openBoard() { fly("board"); }
+
   function openMusic() {
     fly("projects");
     openHud("music", "cmf-headphone-pro", "now playing", '<h3>Now playing</h3><p class="mut">Harjeet\'s playlist is on its way. The track list goes here.</p><div class="think"><h4>On repeat</h4><p>Song 1 · Song 2 · Song 3</p></div>');
@@ -1902,7 +1915,7 @@ window.HoloCam = (function () {
 
   /* ---------- the Pixel 9 Pro: slides up from the corner, like picking up the phone in a game ---------- */
   var phoneEl = $("px"), camStream = null, shots = [];
-  function phoneUp(on) { phoneEl.classList.toggle("up", on); phoneEl.setAttribute("aria-hidden", String(!on)); if (on) { stopTour(); if (workspace.fly) workspace.fly("contact"); } else { stopCam(); showApp(null); } }
+  function phoneUp(on) { if (on && workspace.minAll) workspace.minAll(); phoneEl.classList.toggle("up", on); phoneEl.setAttribute("aria-hidden", String(!on)); if (on) { stopTour(); if (workspace.fly) workspace.fly("contact"); } else { stopCam(); showApp(null); } }
   $("pxX").addEventListener("click", function () { phoneUp(false); });
   function pxTick() { var d = new Date(), t = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, ""); $("pxT").textContent = t; $("pxClock").textContent = t; $("pxDate").textContent = d.toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" }); }
   pxTick(); setInterval(pxTick, 10000);
@@ -2069,6 +2082,7 @@ window.HoloCam = (function () {
   // a red spider, the new-suit emblem kind, scuttles across now and then with a hint
   var lastCrawl = 0, crawling = false;
   function maybeCrawl(force) {
+    return;   // the red spider is retired: Spider-Man himself points at the button now
     var now = Date.now();
     if (document.body.classList.contains("spider") || (!force && (now - lastCrawl < 9000 || Math.random() > 0.4))) return;
     if (workspace.crawl && workspace.crawl()) lastCrawl = now;
@@ -2393,6 +2407,11 @@ window.HoloCam = (function () {
       strip(62, 1.2, 1.2, sd * x, 231, BACK + 80);
     }); });
     inst(new THREE.BoxGeometry(62, 230, 70), M.dark, rackP); inst(new THREE.PlaneGeometry(62, 230), rackFace, ledP);
+    // and rows down the left and right walls, faces turned to the room
+    [-1, 1].forEach(function (sd) { [-372, -308, 244, 308].forEach(function (z) {
+      var r = new THREE.Mesh(new THREE.BoxGeometry(62, 230, 70), [M.dark, M.dark, M.metal, M.dark, rackFace, M.dark]); r.position.set(sd * (RX - 42), 115, z); r.rotation.y = -sd * Math.PI / 2;
+      r.receiveShadow = true; ws.add(r); racks.push(r); strip(1.2, 1.2, 62, sd * (RX - 78), 231, z);
+    }); });
 
     // lights: cool key spots that cast soft shadows, coloured fills, a warm practical on the desk lamp
     if (renderer && !lite) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
@@ -2614,10 +2633,9 @@ window.HoloCam = (function () {
       for (var i = 0; i < 3000; i++) { x.fillStyle = "rgba(0,0,0,0.12)"; x.fillRect(Math.random() * w, Math.random() * h, 1, 1); }
     });
     var BR = 12, ball = new THREE.Mesh(new THREE.SphereGeometry(BR, 32, 20), new THREE.MeshStandardMaterial({ map: ballT, roughness: 0.75 }));
-    ball.castShadow = true; ball.position.set(160, BR, 120); ws.add(ball);
+    ball.castShadow = true; ball.position.set(160, -400, 120);   // retired: Spider-Man stands here now
     var bv = new V3(), tmpQ = new THREE.Quaternion(), axis6 = new V3();
     function kick(dir, power) { bv.x += dir.x * power; bv.z += dir.z * power; bv.y += 260 + Math.random() * 120; }
-    interact(ball, "BASKETBALL", "click to kick it", function () { var d = ball.position.clone().sub(cam.position).setY(0).normalize(); kick(d, 380); });
     function stepBall(dt) {
       var G = 980, p = ball.position, prevY = p.y;
       bv.y -= G * dt; p.addScaledVector(bv, dt);
@@ -2855,7 +2873,7 @@ window.HoloCam = (function () {
         polT.push(ng);
       });
       var boardSwing = sp6(0, 30, 3);
-      interact(board, "PHOTO BOARD", "memories and sticky notes", function () { boardSwing.v += 0.6; openBoard(); });
+      interact(board, "PHOTO BOARD", "walk up to the memories", function () { boardSwing.v += 0.6; openBoard(); });
       out.board = board; out.boardSwing = boardSwing; out.pols = polT;
 
       // ---------- the holo-table: a scan button on its rim, and a brain of skills over it ----------
@@ -2893,8 +2911,27 @@ window.HoloCam = (function () {
         (LINKS[p.id] || []).forEach(function (s) { if (bNodes[s]) bLines.push([n, bNodes[s]]); });
       });
       PAIRS.forEach(function (q) { if (bNodes[q[0]] && bNodes[q[1]]) bLines.push([bNodes[q[0]], bNodes[q[1]]]); });
-      var lpos = []; bLines.forEach(function (l) { lpos.push(l[0].position.x, l[0].position.y, l[0].position.z, l[1].position.x, l[1].position.y, l[1].position.z); });
-      var lgeo = new THREE.BufferGeometry(); lgeo.setAttribute("position", new THREE.Float32BufferAttribute(lpos, 3));
+      var lgeo = new THREE.BufferGeometry();
+      function setLines() { var lpos = []; bLines.forEach(function (l) { lpos.push(l[0].position.x, l[0].position.y, l[0].position.z, l[1].position.x, l[1].position.y, l[1].position.z); }); lgeo.setAttribute("position", new THREE.Float32BufferAttribute(lpos, 3)); lgeo.computeBoundingSphere(); }
+      setLines();
+      // weekly projects from projects.json join the map on an outer ring, in green
+      var extraN = 0;
+      function addExtra(list) {
+        list.forEach(function (p) {
+          if (!p || !p.id || bNodes["x:" + p.id]) return;
+          var k = extraN++, a = k * 2.399, pos = new V3(Math.cos(a) * 52, -14 + (k % 4) * 9, Math.sin(a) * 36);
+          var n = new THREE.Mesh(new THREE.OctahedronGeometry(4.2, 0), new THREE.MeshBasicMaterial({ color: 0x5dffa8, wireframe: true })); n.position.copy(pos); brain.add(n);
+          var l = label(p.name, "#7dffb8"); l.position.copy(pos).add(new V3(0, 7.5, 0)); l.scale.multiplyScalar(0.5); brain.add(l);
+          bNodes["x:" + p.id] = n;
+          interact(n, String(p.name).toUpperCase(), "weekly project", function () {
+            openHud("proj-x", p.name, "weekly project", "<h3>" + esc(p.name) + "</h3>" + (p.added ? '<p class="mut">Added ' + esc(p.added) + "</p>" : "") + "<p>" + esc(p.text || "") + "</p>" +
+              ((p.skills || []).length ? "<h4>Skills</h4><p>" + p.skills.map(esc).join(" · ") + "</p>" : "") + (/^https:\/\/github\.com\//.test(p.url || "") ? '<p><a href="' + esc(p.url) + '" target="_blank" rel="noopener">Open on GitHub ↗</a></p>' : ""));
+          });
+          (p.skills || []).forEach(function (sk) { if (bNodes[sk]) bLines.push([n, bNodes[sk]]); });
+        });
+        setLines();
+      }
+      try { fetch("projects.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.projects) addExtra(j.projects); }).catch(function () { }); } catch (e) { }
       var bLineMat = new THREE.LineBasicMaterial({ color: 0x6f9bff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
       brain.add(new THREE.LineSegments(lgeo, bLineMat));
       for (var pi = 0; pi < 44; pi++) { var pu = new THREE.Mesh(new THREE.SphereGeometry(0.9, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); pu.userData = { l: bLines[pi % bLines.length], u: Math.random(), s: 0.3 + Math.random() * 0.5 }; brain.add(pu); pulses.push(pu); }
@@ -2979,7 +3016,7 @@ window.HoloCam = (function () {
       about: { p: [-470, 0, -150], face: -Math.PI / 2, pose: "look", from: null },
       rack: { p: [400, 230, BACK + 72], face: 0, pose: "sit", from: [400, 0, BACK + 180], zip: true }
     };
-    var S = { pos: new V3(120, 0, 200), v: new V3(), yaw: 0.4, mode: "idle", t: 0, wait: 2, perch: null, goal: null, path: [], ph: 0, onFloor: true,
+    var S = { on: true, hintAt: -30000, pos: new V3(160, 0, 120), v: new V3(), yaw: 0.4, mode: "idle", t: 0, wait: 2, perch: null, goal: null, path: [], ph: 0, onFloor: true,
       jump: null, wave: 0, flip: 0, hype: false, peek: null, look: 0, blink: 0 };
     function floorClear(x, z) { return !topAt(x, z, 22); }
     function wanderPt() { for (var i = 0; i < 30; i++) { var x = (Math.random() - 0.5) * 2 * (RX - 80), z = BACK + 160 + Math.random() * (FRONT - BACK - 120); if (floorClear(x, z)) return [x, 0, z]; } return [120, 0, 200]; }
@@ -3007,6 +3044,10 @@ window.HoloCam = (function () {
       S.mode = "jump"; S.yaw = Math.atan2(to.x - S.pos.x, to.z - S.pos.z);
     }
     function arrive() {
+      if (S.goal === "hint") {   // stand by the table, wave, and point the visitor at the red button
+        S.goal = null; S.mode = "idle"; S.wait = 6; S.wave = 2.4; S.yaw = Math.atan2(cam.position.x - S.pos.x, cam.position.z - S.pos.z);
+        say("PSST! SEE THE RED BUTTON ON THE TABLE?", 2.6); setTimeout(function () { if (!S.hype) say("PRESS IT FOR A SURPRISE!", 2.6); }, 2700); return;
+      }
       var P = PERCH[S.goal];
       if (!P) { S.mode = "idle"; S.wait = 2 + Math.random() * 3; return; }
       var tgt = new V3(P.p[0], P.p[1], P.p[2]);
@@ -3015,14 +3056,14 @@ window.HoloCam = (function () {
     }
     function nextGoal() {
       var r = Math.random();
-      if (r < 0.14) { var bp = ball.position; S.goal = "ball"; S.path = route(S.pos, [bp.x - 14, 0, bp.z + 14]); S.mode = "walk"; return; }
+      if (!S.hype && performance.now() - S.hintAt > 22000 && r < 0.45) { S.hintAt = performance.now(); S.goal = "hint"; S.path = route(S.pos, [104, 0, 6]); S.mode = "walk"; return; }
       if (r < 0.26) { startPeek(); return; }
       if (r < 0.4) { S.goal = null; S.path = route(S.pos, wanderPt()); S.mode = "walk"; return; }
       var names = ["table", "projects", "resume", "contact", "skills", "about", "rack"]; goTo(names[(Math.random() * names.length) | 0]);
     }
     // peekaboo: hide behind a rack, then lean out with a pop
     function startPeek() {
-      var x = racks.length ? racks[(Math.random() * racks.length) | 0].position.x : 400;
+      var x = racks.length ? racks[(Math.random() * Math.min(6, racks.length)) | 0].position.x : 400;
       leavePerch(function () { S.goal = "peek"; S.peekX = x; S.path = route(S.pos, [x + (x > 0 ? -60 : 60), 0, BACK + 140]).concat([[x + (x > 0 ? -40 : 40), 0, BACK - 20], [x, 0, BACK - 20]]); S.mode = "walk"; });
     }
     function say(text, t) { bubbles.push({ text: text, t: t || 1.8, age: 0 }); }
@@ -3061,9 +3102,9 @@ window.HoloCam = (function () {
       var want = (S.mode === "perch" && PERCH[S.perch] && PERCH[S.perch].pose === "type") || S.mode === "walk" ? A.head : Math.max(-1, Math.min(1, toCam));
       lp(neck.rotation, "y", want);
     }
-    spy.visible = shadowDisc.visible = false;   // he only swings in with the H@]]U protocol
+    S.wait = 4;   // he starts where the basketball used to be, then comes over to point at the button
     function stepSpidey(dt, t) {
-      if (!S.hype) return;
+      if (!S.on) return;
       S.t += dt; var spd = S.hype ? 1.5 : 1; S.wave = Math.max(0, S.wave - dt);
       if (S.mode === "idle" || S.mode === "perch") { S.wait -= dt; if (S.wait <= 0) nextGoal(); }
       if (S.mode === "walk") {
@@ -3108,10 +3149,10 @@ window.HoloCam = (function () {
       shadowDisc.position.set(S.pos.x, gy + 0.4, S.pos.z); shadowDisc.material.opacity = Math.max(0, 0.25 - (spy.position.y - gy) * 0.004);
     }
     // when you fly to a place, he heads there too
-    function spideyFollow(place) { if (S.hype && PERCH[place] && Math.random() < 0.75) setTimeout(function () { goTo(place); }, 600); }
+    function spideyFollow(place) { if (S.on && PERCH[place] && Math.random() < 0.75) setTimeout(function () { goTo(place); }, 600); }
     workspace.spidey = {
-      peek: function () { if (S.hype) startPeek(); }, active: function () { return S.hype; },
-      hype: function (on) { S.hype = on; spy.visible = shadowDisc.visible = on; webLine.visible = false; if (on) { S.pos.set(120, 0, 200); S.mode = "jump"; S.perch = null; S.path = []; startJump(new V3(120, 0, 200), 0.9); S.jump.from.y = CEIL; S.pos.y = CEIL; say("THWIP! I'M IN.", 2.2); } },
+      peek: function () { if (S.on) startPeek(); }, active: function () { return S.on; },
+      hype: function (on) { S.hype = on; webLine.visible = false; if (!on) say("BACK TO NORMAL. THAT WAS FUN!", 2.2); if (on) { S.pos.set(120, 0, 200); S.mode = "jump"; S.perch = null; S.path = []; startJump(new V3(120, 0, 200), 0.9); S.jump.from.y = CEIL; S.pos.y = CEIL; say("THWIP! I'M IN.", 2.2); } },
       go: goTo, state: function () { return { mode: S.mode, perch: S.perch, pos: S.pos.toArray().map(Math.round) }; }
     };
 
@@ -3160,7 +3201,7 @@ window.HoloCam = (function () {
     // what the "model" detects: class, confidence and the object it boxes
     var DETECT = [["desk", 0.98, "projects", function () { return [wsDesk.position.x - 150, 0, wsDesk.position.z - 55, wsDesk.position.x + 150, 81, wsDesk.position.z + 55]; }],
       ["laptop", 0.97, laps[0]], ["laptop", 0.96, laps[1]], ["laptop", 0.95, laps[2]], ["cup", 0.91, mug], ["chair", 0.96, chairA], ["chair", 0.94, chairB],
-      ["potted plant", 0.93, plant], ["sports ball", 0.89, ball], ["desk", 0.97, "resume", function () { return [-415, 0, -2, -245, 78, 82]; }], ["lamp", 0.9, lampHead],
+      ["potted plant", 0.93, plant], ["desk", 0.97, "resume", function () { return [-415, 0, -2, -245, 78, 82]; }], ["lamp", 0.9, lampHead],
       ["bookcase", 0.95, shelf], ["picture frame", 0.92, gal], ["cell phone", 0.88, phone], ["headphones", 0.91, v8.hp], ["book", 0.9, v8.notes], ["bulletin board", 0.94, v8.board], ["server rack", 0.97, racks[2]], ["server rack", 0.96, racks[3]],
       ["drone", 0.84, drone], ["table", 0.93, "table", function () { return [-92, 0, -152, 92, 88, 32]; }], ["spider-man (probably)", 0.99, spy]];
     var SCAN = { t: -1, view: false, objs: 0 }, bb6 = new THREE.Box3();
@@ -3209,7 +3250,7 @@ window.HoloCam = (function () {
       g.restore();
     }
     function drawBubbles(dt) {
-      if (!S.hype) { bubbles = []; return; }
+      if (!S.on) { bubbles = []; return; }
       var hp = head.getWorldPosition(new V3()); hp.y += 14; var s = screenOf(hp), c3 = hp.clone().project(cam);
       bubbles = bubbles.filter(function (b) { b.age += dt; return b.age < b.t; });
       if (c3.z > 1) return;
@@ -3287,7 +3328,7 @@ window.HoloCam = (function () {
       projects: { p: [0, 205, -70], l: [0, 130, -390] },
       resume: { p: [-330, 230, 250], l: [-330, 72, 30] },
       contact: { p: [330, 215, 250], l: [330, 95, 50] },
-      board: { p: [-300, 200, 120], l: [-600, 192, 120] },
+      board: { p: [-405, 196, 120], l: [-600, 192, 120] },
       table: { p: [0, 235, 250], l: [0, 160, -60] }
     };
     var LABELS = { about: [-588, 300, -170, "ABOUT // GALLERY"], skills: [578, 252, -170, "SKILLS // LIBRARY"], projects: [0, 280, -400, "PROJECTS // WORKSTATION"], resume: [-330, 120, 40, "RESUME // WRITING DESK"], contact: [330, 135, 60, "CONTACT // CHARGING BAY"], board: [-592, 285, 120, "MEMORIES // PHOTO BOARD"] };
@@ -3297,7 +3338,7 @@ window.HoloCam = (function () {
     var nav = { yaw: 0, pitch: 0, dolly: 0, strafe: 0, ty: 0, tp: 0, td: 0, ts: 0, px: 0, py: 0, f: 1, go: new THREE.Vector3(), o: new THREE.Vector3(), look: new THREE.Vector3(0, 0, -1), side: new THREE.Vector3(1, 0, 0) };
     function moveBy(v, amt) { nav.go.addScaledVector(v, amt); if (nav.go.length() > 3200) nav.go.setLength(3200); }
     workspace.nav = nav;
-    workspace.fly = function (place) { here = STATIONS[place] ? place : "home"; nav.ty = nav.tp = nav.td = nav.ts = 0; nav.go.set(0, 0, 0); L6.follow(here); };
+    workspace.fly = function (place) { here = STATIONS[place] ? place : "home"; document.body.classList.toggle("boardview", here === "board" || here === "table"); nav.ty = nav.tp = nav.td = nav.ts = 0; nav.go.set(0, 0, 0); L6.follow(here); };
     workspace.here = function () { return here; };
     workspace.theme = function (on) { spiderOnWS = on; dust.material.color.setHex(on ? 0xff8a96 : 0x9fc3ff); cone.material.color.setHex(on ? 0xff3b4e : 0x3d7bff); emit.material.color.setHex(on ? 0xff2a40 : 0x2c63ff);
       sr.material.color.setHex(on ? 0xff9aa5 : 0xcfe2ff); edgeMats.forEach(function (m) { m.color.setHex(on ? 0xff3b4e : EDGE); });
@@ -3326,6 +3367,7 @@ window.HoloCam = (function () {
       // objects react first (chairs spin, lids fold, the ball flies); places still fly you over
       var lb = labelBoxes.filter(function (b) { return e.clientX >= b.x0 && e.clientX <= b.x1 && e.clientY >= b.y0 && e.clientY <= b.y1; })[0];
       var o = lb ? null : L6.pick(e.clientX, e.clientY), p = lb ? lb.place : pickAt(e.clientX, e.clientY);
+      if ((o || p) && workspace.minAll) workspace.minAll();
       if (o) { o.act(); if (o.place && here !== o.place) workspace.onPick(o.place); return; }
       if (p) workspace.onPick(p); else if (here !== "home") workspace.onHome();
     });
@@ -3393,7 +3435,7 @@ window.HoloCam = (function () {
       cam.lookAt(cpos.x + dir.x * 100, cpos.y + dir.y * 100, cpos.z + dir.z * 100);
       nav.f = H / 2 / Math.tan(cam.fov * Math.PI / 360);
       // frame the place in the left part of the screen so its window can sit on the right
-      var want = here !== "home" && here !== "table" && !mobile() && W >= 1000 && !workspace.touring ? 0.27 : 0; viewOff += (want - viewOff) * k;
+      var want = here !== "home" && here !== "table" && here !== "board" && !mobile() && W >= 1000 && !workspace.touring ? 0.27 : 0; viewOff += (want - viewOff) * k;
       if (Math.abs(viewOff) > 0.001) cam.setViewOffset(W, H, viewOff * W, 0, W, H); else cam.clearViewOffset();
       // live screens at ~10 fps
       ttex += dt; if (ttex > 0.1) { ttex = 0; anim.forEach(function (a) { a.draw(t); }); }
